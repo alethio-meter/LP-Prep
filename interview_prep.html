@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amazon LP Interview Prep - Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-surface-variant": "#596064",
+          "surface": "#f7f9fb",
+          "on-surface": "#2c3437",
+          "error-container": "#fa746f",
+          "background": "#f7f9fb",
+          "tertiary": "#6d567f",
+          "surface-container-lowest": "#ffffff",
+          "surface-variant": "#dce4e8",
+          "on-primary-fixed-variant": "#f9f7ff",
+          "tertiary-fixed": "#e6cafa",
+          "secondary-fixed-dim": "#ffc9ae",
+          "on-primary-container": "#000000",
+          "secondary-fixed": "#ffdbca",
+          "surface-container": "#eaeff2",
+          "on-tertiary-container": "#564067",
+          "on-tertiary": "#fff6fe",
+          "secondary-container": "#ffdbca",
+          "on-primary-fixed": "#ffffff",
+          "on-secondary": "#fff7f5",
+          "tertiary-dim": "#604a72",
+          "surface-container-highest": "#dce4e8",
+          "surface-bright": "#f7f9fb",
+          "on-error": "#fff7f6",
+          "tertiary-fixed-dim": "#d8bceb",
+          "on-primary": "#faf8ff",
+          "outline-variant": "#acb3b7",
+          "primary-fixed-dim": "#2d68f0",
+          "error": "#a83836",
+          "on-secondary-container": "#893a00",
+          "surface-container-high": "#e3e9ed",
+          "on-tertiary-fixed": "#422d53",
+          "on-tertiary-fixed-variant": "#604a71",
+          "on-background": "#2c3437",
+          "primary-fixed": "#3e76fe",
+          "secondary-dim": "#8b3b00",
+          "inverse-surface": "#0b0f10",
+          "on-secondary-fixed": "#6c2c00",
+          "tertiary-container": "#e6cafa",
+          "outline": "#747c80",
+          "surface-dim": "#d4dbdf",
+          "error-dim": "#67040d",
+          "surface-container-low": "#f0f4f7",
+          "inverse-on-surface": "#9a9d9f",
+          "on-secondary-fixed-variant": "#994100",
+          "primary": "#0053dc",
+          "primary-dim": "#0049c2",
+          "surface-tint": "#0053dc",
+          "primary-container": "#3e76fe",
+          "on-error-container": "#6e0a12",
+          "secondary": "#9e4400",
+          "inverse-primary": "#618bff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "fontFamily": {
+          "headline": ["Manrope"],
+          "body": ["Inter"],
+          "label": ["Inter"]
+        }
+      },
+    },
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-headline { font-family: 'Manrope', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .chat-scroll::-webkit-scrollbar { width: 5px; }
+  .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+  .chat-scroll::-webkit-scrollbar-thumb { background: #e3e9ed; border-radius: 10px; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg-animate { animation: fadeInUp 0.3s ease forwards; }
+
+  @keyframes pulse-dot {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+  .typing-dot { animation: pulse-dot 1.2s infinite ease-in-out; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+</style>
+</head>
+<body class="bg-surface text-on-surface flex h-screen overflow-hidden">
+
+<!-- Sidebar -->
+<aside class="h-full w-64 hidden lg:flex flex-col border-r border-slate-200 bg-slate-50 fixed left-0 top-0 bottom-0 z-40">
+  <div class="p-6">
+    <h1 class="text-2xl font-black text-blue-700 tracking-tighter" style="font-family: Manrope, sans-serif;">Interview Master</h1>
+    <p class="font-medium text-xs text-slate-500 uppercase tracking-widest mt-1">Amazon Prep Mode</p>
+  </div>
+  <nav class="flex-1 px-4 space-y-2 mt-4">
+    <a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-700 rounded-lg transition-all duration-300" href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+      <span class="font-medium text-sm" style="font-family: Manrope, sans-serif;">Mock Interviews</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200/50 transition-all duration-300 group rounded-lg" href="#">
+      <span class="material-symbols-outlined group-hover:text-blue-600">menu_book</span>
+      <span class="font-medium text-sm" style="font-family: Manrope, sans-serif;">LP Principles</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200/50 transition-all duration-300 group rounded-lg" href="#">
+      <span class="material-symbols-outlined group-hover:text-blue-600">library_books</span>
+      <span class="font-medium text-sm" style="font-family: Manrope, sans-serif;">Resources</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- Main -->
+<main class="flex-1 lg:ml-64 flex flex-col h-full bg-surface relative">
+
+  <!-- Header -->
+  <header class="fixed top-0 lg:left-64 right-0 z-50 flex justify-between items-center px-6 h-16 bg-white/70 backdrop-blur-xl border-b border-slate-200/50 shadow-sm">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-blue-700">psychology</span>
+      <h2 class="text-xl font-bold text-slate-900 tracking-tighter" style="font-family: Manrope, sans-serif;">Amazon LP Interview Prep</h2>
+    </div>
+    <button onclick="clearChat()" class="p-2 rounded-full text-slate-500 hover:bg-slate-100/50 transition-colors" title="New chat">
+      <span class="material-symbols-outlined">add_circle</span>
+    </button>
+  </header>
+
+  <!-- Chat messages -->
+  <section id="chat-container" class="flex-1 overflow-y-auto chat-scroll pt-24 pb-36 px-4 md:px-12 lg:px-24">
+    <div id="chat-messages" class="max-w-4xl mx-auto space-y-8">
+
+      <!-- Welcome message -->
+      <div class="flex flex-col items-start space-y-2 msg-animate">
+        <div class="bg-surface-container-high text-on-surface px-6 py-4 rounded-xl rounded-bl-none max-w-[85%] shadow-sm">
+          <p class="leading-relaxed">Hello! I'm ready to help you prepare for your Amazon interview, focused on the <strong>Leadership Principles</strong>.<br><br>Which principle would you like to deep-dive into, or shall we start a mock simulation?</p>
+        </div>
+        <span class="text-[10px] uppercase tracking-widest text-on-surface-variant ml-1">Assistant</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Input -->
+  <footer class="absolute bottom-0 left-0 right-0 p-6 md:px-12 lg:px-24 bg-surface/70 backdrop-blur-xl">
+    <div class="max-w-4xl mx-auto flex flex-col gap-3">
+      <div class="relative flex items-center">
+        <textarea
+          id="user-input"
+          class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-xl px-6 py-4 pr-16 focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all resize-none shadow-sm text-on-surface placeholder:text-on-surface-variant/50"
+          placeholder="Type your response here..."
+          rows="1"
+          onkeydown="handleKey(event)"
+        ></textarea>
+        <button
+          id="send-btn"
+          onclick="sendMessage()"
+          class="absolute right-3 p-3 bg-gradient-to-br from-primary to-primary-dim text-white rounded-lg shadow-lg active:scale-95 transition-transform"
+        >
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+        </button>
+      </div>
+      <p class="text-[10px] text-on-surface-variant/70 uppercase tracking-widest font-medium px-2">
+        <span class="material-symbols-outlined text-[12px] align-middle mr-1">info</span>
+        AI-generated content for practice only.
+      </p>
+    </div>
+  </footer>
+</main>
+
+<!-- Mobile nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-200 z-[60] flex justify-around items-center h-16 px-4">
+  <button class="flex flex-col items-center text-slate-400"><span class="material-symbols-outlined">dashboard</span></button>
+  <button class="flex flex-col items-center text-blue-700"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span></button>
+  <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white -mt-8 shadow-lg"><span class="material-symbols-outlined">add</span></div>
+  <button class="flex flex-col items-center text-slate-400"><span class="material-symbols-outlined">menu_book</span></button>
+  <button class="flex flex-col items-center text-slate-400"><span class="material-symbols-outlined">person</span></button>
+</nav>
+
+<script>
+  const WEBHOOK_URL = 'https://mione.app.n8n.cloud/webhook/c415019c-ea10-4600-8722-3c4f65efa059/chat';
+  const messagesContainer = document.getElementById('chat-messages');
+  let sessionId = 'session_' + Date.now();
+
+  function getTime() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function appendUserMessage(text) {
+    const div = document.createElement('div');
+    div.className = 'flex flex-col items-end space-y-2 msg-animate';
+    div.innerHTML = `
+      <div class="bg-primary-container text-on-primary-container px-6 py-4 rounded-xl rounded-br-none max-w-[80%] shadow-md">
+        <p class="leading-relaxed font-medium">${escapeHtml(text)}</p>
+      </div>
+      <span class="text-[10px] uppercase tracking-widest text-on-surface-variant mr-1">You • ${getTime()}</span>
+    `;
+    messagesContainer.appendChild(div);
+    scrollToBottom();
+  }
+
+  function appendTypingIndicator() {
+    const div = document.createElement('div');
+    div.id = 'typing-indicator';
+    div.className = 'flex flex-col items-start space-y-2 msg-animate';
+    div.innerHTML = `
+      <div class="bg-surface-container-high px-6 py-4 rounded-xl rounded-bl-none shadow-sm flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-on-surface-variant typing-dot"></span>
+        <span class="w-2 h-2 rounded-full bg-on-surface-variant typing-dot"></span>
+        <span class="w-2 h-2 rounded-full bg-on-surface-variant typing-dot"></span>
+      </div>
+    `;
+    messagesContainer.appendChild(div);
+    scrollToBottom();
+  }
+
+  function removeTypingIndicator() {
+    const indicator = document.getElementById('typing-indicator');
+    if (indicator) indicator.remove();
+  }
+
+  function appendAssistantMessage(text) {
+    const div = document.createElement('div');
+    div.className = 'flex flex-col items-start space-y-2 msg-animate';
+    div.innerHTML = `
+      <div class="bg-surface-container-high text-on-surface px-6 py-4 rounded-xl rounded-bl-none max-w-[85%] shadow-sm">
+        <p class="leading-relaxed">${formatMessage(text)}</p>
+      </div>
+      <span class="text-[10px] uppercase tracking-widest text-on-surface-variant ml-1">Assistant • ${getTime()}</span>
+    `;
+    messagesContainer.appendChild(div);
+    scrollToBottom();
+  }
+
+  function appendErrorMessage(text) {
+    const div = document.createElement('div');
+    div.className = 'flex flex-col items-start space-y-2 msg-animate';
+    div.innerHTML = `
+      <div class="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-xl max-w-[85%] shadow-sm">
+        <p class="leading-relaxed text-sm">${escapeHtml(text)}</p>
+      </div>
+    `;
+    messagesContainer.appendChild(div);
+    scrollToBottom();
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function formatMessage(text) {
+    return escapeHtml(text)
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function scrollToBottom() {
+    const container = document.getElementById('chat-container');
+    container.scrollTop = container.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('user-input');
+    const btn = document.getElementById('send-btn');
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    input.style.height = 'auto';
+    btn.disabled = true;
+    btn.classList.add('opacity-50');
+
+    appendUserMessage(text);
+    appendTypingIndicator();
+
+    try {
+      const response = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chatInput: text,
+          sessionId: sessionId
+        })
+      });
+
+      if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
+      const data = await response.json();
+      removeTypingIndicator();
+
+      // n8n returns output in different shapes, handle both
+      const reply = data.output || data.text || data.message || data.response ||
+                    (Array.isArray(data) && (data[0]?.output || data[0]?.text)) ||
+                    JSON.stringify(data);
+
+      appendAssistantMessage(reply);
+
+    } catch (err) {
+      removeTypingIndicator();
+      appendErrorMessage('Could not reach the assistant. Please check your connection and try again.');
+      console.error(err);
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove('opacity-50');
+      input.focus();
+    }
+  }
+
+  function clearChat() {
+    sessionId = 'session_' + Date.now();
+    messagesContainer.innerHTML = '';
+    appendAssistantMessage("New session started. Which Leadership Principle would you like to work on?");
+  }
+
+  // Auto-resize textarea
+  document.getElementById('user-input').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+</script>
+</body>
+</html>
